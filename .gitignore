@@ -1,0 +1,12 @@
+target/
+build/
+.gradle/
+.idea/
+out/
+*.log
+*.lck
+rust-engine/data/
+java-api/.settings/
+java-api/.classpath
+java-api/.project
+

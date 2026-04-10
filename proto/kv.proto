@@ -1,0 +1,70 @@
+syntax = "proto3";
+
+package rustvault.kv;
+
+option java_multiple_files = true;
+option java_package = "com.rustvault.kv";
+option java_outer_classname = "RustVaultProto";
+
+service KeyValueStore {
+  rpc Get(GetRequest) returns (GetResponse);
+  rpc Put(PutRequest) returns (MutateResponse);
+  rpc Delete(DeleteRequest) returns (MutateResponse);
+  rpc Scan(ScanRequest) returns (ScanResponse);
+  rpc Health(HealthRequest) returns (HealthResponse);
+}
+
+message GetRequest {
+  string key = 1;
+}
+
+message PutRequest {
+  string key = 1;
+  bytes value = 2;
+}
+
+message DeleteRequest {
+  string key = 1;
+}
+
+message ScanRequest {
+  string prefix = 1;
+  uint32 limit = 2;
+}
+
+message MutateResponse {
+  bool success = 1;
+  string node_id = 2;
+  uint64 timestamp = 3;
+  string error = 4;
+}
+
+message GetResponse {
+  bool found = 1;
+  bytes value = 2;
+  bool deleted = 3;
+  uint64 timestamp = 4;
+  string node_id = 5;
+}
+
+message KeyValue {
+  string key = 1;
+  bytes value = 2;
+  uint64 timestamp = 3;
+  string node_id = 4;
+}
+
+message ScanResponse {
+  repeated KeyValue entries = 1;
+  string node_id = 2;
+}
+
+message HealthRequest {}
+
+message HealthResponse {
+  bool healthy = 1;
+  string node_id = 2;
+  uint64 sstable_count = 3;
+  uint64 memtable_entries = 4;
+}
+

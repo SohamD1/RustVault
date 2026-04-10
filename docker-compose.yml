@@ -1,0 +1,54 @@
+services:
+  node-a:
+    build:
+      context: .
+      dockerfile: rust-engine/Dockerfile
+    environment:
+      RUSTVAULT_NODE_ID: node-a
+      RUSTVAULT_ADDR: 0.0.0.0:7001
+      RUSTVAULT_DATA_DIR: /data
+    volumes:
+      - ./data/node-a:/data
+    ports:
+      - "7001:7001"
+
+  node-b:
+    build:
+      context: .
+      dockerfile: rust-engine/Dockerfile
+    environment:
+      RUSTVAULT_NODE_ID: node-b
+      RUSTVAULT_ADDR: 0.0.0.0:7001
+      RUSTVAULT_DATA_DIR: /data
+    volumes:
+      - ./data/node-b:/data
+    ports:
+      - "7002:7001"
+
+  node-c:
+    build:
+      context: .
+      dockerfile: rust-engine/Dockerfile
+    environment:
+      RUSTVAULT_NODE_ID: node-c
+      RUSTVAULT_ADDR: 0.0.0.0:7001
+      RUSTVAULT_DATA_DIR: /data
+    volumes:
+      - ./data/node-c:/data
+    ports:
+      - "7003:7001"
+
+  api:
+    build:
+      context: .
+      dockerfile: java-api/Dockerfile
+    environment:
+      RUSTVAULT_NODE_A_HOST: node-a
+      RUSTVAULT_NODE_B_HOST: node-b
+      RUSTVAULT_NODE_C_HOST: node-c
+    ports:
+      - "8080:8080"
+    depends_on:
+      - node-a
+      - node-b
+      - node-c

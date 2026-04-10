@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+rustvault:
+  cluster:
+    replication-factor: 2
+    virtual-nodes: 128
+    request-timeout-millis: 500
+    default-scan-limit: 100
+    health-check-interval-millis: 2000
+    nodes:
+      - id: node-a
+        host: ${RUSTVAULT_NODE_A_HOST:127.0.0.1}
+        port: ${RUSTVAULT_NODE_A_PORT:7001}
+      - id: node-b
+        host: ${RUSTVAULT_NODE_B_HOST:127.0.0.1}
+        port: ${RUSTVAULT_NODE_B_PORT:7002}
+      - id: node-c
+        host: ${RUSTVAULT_NODE_C_HOST:127.0.0.1}
+        port: ${RUSTVAULT_NODE_C_PORT:7003}

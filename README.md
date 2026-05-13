@@ -5,12 +5,6 @@ RustVault is a mini DynamoDB-inspired distributed key-value store with:
 - A Rust storage engine that persists data with a WAL, memtable, SSTables, and background compaction.
 - A Java Spring Boot API that exposes REST endpoints, partitions keys with consistent hashing, replicates writes with RF=2, and performs read failover across 3 storage nodes.
 
-The implementation is shaped around these resume outcomes:
-
-- Distributed key-value store with a Rust LSM-tree storage engine and Java REST API.
-- Consistent hashing with RF=2 replication and automated failover across 3 storage nodes.
-- Benchmark harnesses for validating 10K+ operation runs and tracking p50/p99 latency.
-
 ## Layout
 
 - `proto/kv.proto`: shared gRPC contract.
@@ -61,10 +55,6 @@ docker compose up --build
 - `GET /kv/{key}`.
 - `DELETE /kv/{key}`.
 - `GET /kv?prefix=user:&limit=100`.
-
-## Resume Alignment Notes
-
-The repository includes the partitioning, RF=2 replication, failover, and performance harnesses needed to support the resume bullets. The specific throughput and latency numbers should be measured in your environment with the included load test before you present them as achieved results.
 
 ## Benchmarking
 

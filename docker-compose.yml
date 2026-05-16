@@ -45,7 +45,9 @@ services:
     environment:
       RUSTVAULT_NODE_A_HOST: node-a
       RUSTVAULT_NODE_B_HOST: node-b
+      RUSTVAULT_NODE_B_PORT: 7001
       RUSTVAULT_NODE_C_HOST: node-c
+      RUSTVAULT_NODE_C_PORT: 7001
     ports:
       - "8080:8080"
     depends_on:
